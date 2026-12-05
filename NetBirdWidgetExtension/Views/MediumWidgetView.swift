@@ -6,7 +6,7 @@ struct MediumWidgetView: View {
 
     var body: some View {
         HStack(spacing: 12) {
-            Image("logo-onboarding")
+            Image(decorative: "HarborlineMark")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 56, height: 56)
@@ -50,7 +50,7 @@ struct MediumWidgetView: View {
     private func iconLabel(isConnected: Bool) -> some View {
         ZStack(alignment: isConnected ? .trailing : .leading) {
             Capsule()
-                .fill(isConnected ? Color.netbirdOrange : Color(.systemGray3))
+                .fill(isConnected ? Color.accentColor : Color(.systemGray3))
             Circle()
                 .fill(Color.white)
                 .shadow(color: .black.opacity(0.2), radius: 2, x: 0, y: 1)

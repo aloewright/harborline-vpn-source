@@ -42,7 +42,7 @@ struct ConnectionIndicator: View {
         case "Connected":
             return .green
         case "Connecting":
-            return .orange
+            return .accentColor
         default:
             return .gray
         }

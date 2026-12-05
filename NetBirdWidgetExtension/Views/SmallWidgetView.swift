@@ -6,7 +6,7 @@ struct SmallWidgetView: View {
 
     var body: some View {
         VStack(spacing: 8) {
-            Image("logo-onboarding")
+            Image(decorative: "HarborlineMark")
                 .resizable()
                 .scaledToFit()
                 .frame(width: 65, height: 65)
@@ -35,7 +35,7 @@ struct SmallWidgetView: View {
     private func pillLabel(isConnected: Bool) -> some View {
         ZStack(alignment: isConnected ? .trailing : .leading) {
             Capsule()
-                .fill(isConnected ? Color.netbirdOrange : Color(.systemGray3))
+                .fill(isConnected ? Color.accentColor : Color(.systemGray3))
             Circle()
                 .fill(Color.white)
                 .shadow(color: .black.opacity(0.2), radius: 2, x: 0, y: 1)

@@ -17,10 +17,13 @@ class AddProfileViewModel: ObservableObject {
     @Published var generalError: String?
     @Published var ssoNotSupportedError: String?
 
-    private let defaultManagementServerUrl = "https://api.netbird.io"
-
     func create(name: String, serverUrl: String, setupKey: String) {
         clearErrors()
+        let trimmed = serverUrl.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else {
+            urlError = "Enter your server URL."
+            return
+        }
 
         // 1. Create the profile. The returned profile carries the generated ID,
         //    which we must use for all follow-up operations (it is NOT the name).
@@ -41,12 +44,10 @@ class AddProfileViewModel: ObservableObject {
 
         // 3. Configure the management server for this profile
         let serverVM = ServerViewModel(configurationFilePath: configPath, deviceName: Device.getName())
-        let trimmed = serverUrl.trimmingCharacters(in: .whitespacesAndNewlines)
         var urlComponents = URLComponents(string: trimmed)
         if let scheme = urlComponents?.scheme { urlComponents?.scheme = scheme.lowercased() }
         if let host = urlComponents?.host { urlComponents?.host = host.lowercased() }
-        let trimmedUrl = urlComponents?.string ?? trimmed
-        let finalUrl = trimmedUrl.isEmpty ? defaultManagementServerUrl : trimmedUrl
+        let finalUrl = urlComponents?.string ?? trimmed
         let key = setupKey.trimmingCharacters(in: .whitespacesAndNewlines)
 
         isLoading = true

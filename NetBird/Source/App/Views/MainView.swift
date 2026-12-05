@@ -41,7 +41,7 @@ enum MainAlertType: String, Identifiable {
 
 struct iOSMainView: View {
     @EnvironmentObject var viewModel: ViewModel
-    @AppStorage("hasCompletedOnboarding") private var hasCompletedOnboarding = false
+    @AppStorage("hasCompletedHarborlineSetupTutorial") private var hasCompletedOnboarding = false
     @State private var selectedTab = 0
     @State private var activeAlert: MainAlertType?
 
@@ -244,7 +244,7 @@ struct iOSMainView: View {
                 Spacer()
                 if viewModel.showFqdnCopiedAlert {
                     HStack {
-                        Image("logo-onboarding")
+                        Image(decorative: "HarborlineMark")
                             .resizable()
                             .frame(width: 20, height: 15)
                         Text("Domain name copied!")
@@ -261,7 +261,7 @@ struct iOSMainView: View {
 
                 if viewModel.showIpCopiedAlert {
                     HStack {
-                        Image("logo-onboarding")
+                        Image(decorative: "HarborlineMark")
                             .resizable()
                             .frame(width: 20, height: 15)
                         Text("IP address copied!")

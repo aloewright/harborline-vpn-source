@@ -12,6 +12,17 @@ struct GlobalConstants {
     static let userPreferencesSuiteName = "group.dev.harborline.vpn"
     #endif
 
+    static let demoServerURL = "https://review-188-241-54-144.sslip.io"
+
+    static func suggestedServerURL(saved: String?) -> String {
+        switch saved {
+        case nil, "", "https://api.netbird.io", "https://api.netbird.io:443":
+            return demoServerURL
+        default:
+            return saved ?? demoServerURL
+        }
+    }
+
     static let keyForceRelayConnection = "isConnectionForceRelayed"
     static let keyLoginRequired = "netbird.loginRequired"
     static let keyNetworkUnavailable = "netbird.networkUnavailable"

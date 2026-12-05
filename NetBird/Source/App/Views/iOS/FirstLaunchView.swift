@@ -23,10 +23,11 @@ struct FirstLaunchView: View {
 
             ScrollView {
                 VStack(spacing: 22) {
-                    Image("onboarding")
+                    Image(decorative: "HarborlineMark")
                         .resizable()
                         .scaledToFit()
-                        .frame(maxWidth: 200)
+                        .frame(width: 70, height: 70)
+                        .clipShape(RoundedRectangle(cornerRadius: 16))
 
                     VStack(spacing: 12) {
                         Text("Harborline VPN").font(.title2.bold())
@@ -39,10 +40,15 @@ struct FirstLaunchView: View {
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 32)
 
-                    AppButton("Continue") {
+                    AppButton(serverPickerAvailable ? "Set up server" : "Continue") {
                         hasCompletedOnboarding = true
+                        if serverPickerAvailable { onChangeServer() }
                     }
                     .padding(.horizontal, 32)
+
+                    if serverPickerAvailable {
+                        Button("Skip setup") { hasCompletedOnboarding = true }
+                    }
                 }
                 .padding(.vertical, 32)
                 .frame(maxWidth: 480)
@@ -54,7 +60,16 @@ struct FirstLaunchView: View {
     @ViewBuilder
     private var onboardingText: some View {
         if serverPickerAvailable {
-            serverPickerText
+            VStack(alignment: .leading, spacing: 10) {
+                Text("Add your private server").font(.headline)
+                Text("1. Enter the HTTPS address from your administrator, or keep the Harborline test server to try it.")
+                Text("2. If you received a setup key, expand the setup-key field and enter it. Otherwise, follow your server’s sign-in prompt.")
+                Text("3. Tap Change, then connect. You can return to Change Server in Settings.")
+            }
+            .font(.subheadline)
+            .multilineTextAlignment(.leading)
+            .padding()
+            .background(Color("BgMenu"), in: RoundedRectangle(cornerRadius: 14))
         } else {
             Text("Your organization has configured the server this device connects to.")
                 .font(.system(size: 17))
@@ -62,31 +77,6 @@ struct FirstLaunchView: View {
         }
     }
 
-    private var serverPickerText: some View {
-        let attributed: AttributedString = {
-            let fullText = "The default server is operated by NetBird. Choose Change server to connect to a server you or your organization operate."
-            var result = AttributedString(fullText)
-            result.font = .system(size: 17)
-            result.foregroundColor = Color("TextPrimary")
-
-            if let range = result.range(of: "Change server") {
-                result[range].foregroundColor = .orange
-                result[range].font = .system(size: 17, weight: .semibold)
-                result[range].link = URL(string: "harborline-vpn://changeserver")
-            }
-            return result
-        }()
-
-        return Text(attributed)
-            .environment(\.openURL, OpenURLAction { url in
-                if url.scheme == "harborline-vpn" {
-                    hasCompletedOnboarding = true
-                    onChangeServer()
-                    return .handled
-                }
-                return .systemAction
-            })
-    }
 }
 
 #endif

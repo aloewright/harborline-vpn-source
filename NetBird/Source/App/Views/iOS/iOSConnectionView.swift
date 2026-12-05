@@ -35,10 +35,7 @@ struct iOSConnectionView: View {
 
                     // Logo + toggle + status text + device info — all in one centered block
                     VStack(spacing: 24) {
-                        Image("netbird-logo-menu")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(height: 44)
+                        HarborlineWordmark()
 
                         VPNToggleView(
                             vpnState: viewModel.vpnDisplayState,
@@ -146,10 +143,7 @@ struct iOSConnectionView: View {
                 // Loading placeholder while extension state is unknown
                 ZStack {
                     Color("BgMenu").ignoresSafeArea()
-                    Image("netbird-logo-menu")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 200)
+                    HarborlineWordmark()
                 }
             }
 

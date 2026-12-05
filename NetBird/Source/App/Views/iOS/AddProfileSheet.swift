@@ -16,14 +16,12 @@ struct AddProfileSheet: View {
     @StateObject private var addVM = AddProfileViewModel()
 
     @State private var profileName = ""
-    @State private var managementServerUrl = ""
+    @State private var managementServerUrl = GlobalConstants.demoServerURL
     @State private var setupKey = ""
     @State private var showSetupKeyField = false
     @State private var showNameValidationAlert = false
 
     var onCreated: (() -> Void)?
-
-    private let defaultManagementServerUrl = "https://api.netbird.io"
 
     private var isNameValid: Bool {
         !profileName.isEmpty && profileName.range(of: "^[a-zA-Z0-9_-]+$", options: .regularExpression) != nil
@@ -62,7 +60,7 @@ struct AddProfileSheet: View {
                         MDMManagedBadge()
                     }
                     } else {
-                    TextField("https://api.netbird.io", text: $managementServerUrl)
+                    TextField("https://vpn.example.com", text: $managementServerUrl)
                         .autocorrectionDisabled()
                         .textInputAutocapitalization(.never)
                         .keyboardType(.URL)
@@ -116,25 +114,6 @@ struct AddProfileSheet: View {
                     }
                 }
 
-                // Use NetBird server shortcut
-                if !viewModel.mdmRestrictions.mdm.managesManagementURL {
-                Section {
-                    Button {
-                        managementServerUrl = defaultManagementServerUrl
-                    } label: {
-                        HStack {
-                            Spacer()
-                            Image("icon-netbird-button")
-                                .resizable()
-                                .scaledToFit()
-                                .frame(width: 22, height: 22)
-                            Text("Use NetBird server")
-                            Spacer()
-                        }
-                    }
-                    .disabled(addVM.isLoading)
-                }
-                }
             }
             .onAppear {
                 viewModel.refreshMDMRestrictions()

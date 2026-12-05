@@ -21,6 +21,15 @@ import NetBirdSDK
 
 final class ProfileMigrationTests: XCTestCase {
 
+    @MainActor
+    func testCreatingProfileWithSetupKeyRequiresServerURL() {
+        let model = AddProfileViewModel()
+        model.create(name: "test-profile", serverUrl: "  ", setupKey: UUID().uuidString)
+        XCTAssertEqual(model.urlError, "Enter your server URL.")
+        XCTAssertFalse(model.isLoading)
+        XCTAssertFalse(model.isSuccess)
+    }
+
     private var configDir: String!
 
     override func setUpWithError() throws {

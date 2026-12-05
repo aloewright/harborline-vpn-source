@@ -17,7 +17,7 @@ struct NetBirdVPNControl: ControlWidget {
             ) { 
                 Label("Harborline VPN", systemImage: "lock.shield.fill")
             }
-            .tint(Color(red: 0xF6/255, green: 0x83/255, blue: 0x30/255))
+            .tint(Color.accentColor)
         }
         .displayName("Harborline VPN")
         .description("Connect or disconnect Harborline VPN from Control Center.")

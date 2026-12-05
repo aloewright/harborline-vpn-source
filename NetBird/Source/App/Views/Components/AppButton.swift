@@ -28,7 +28,7 @@ struct AppButton: View {
                     Spacer()
                     Text(title)
                         .font(style.font)
-                        .foregroundColor(style.foregroundColor)
+                        .foregroundColor(style == .primary && colorScheme == .dark ? Color("BgPrimary") : style.foregroundColor)
                         .lineLimit(1)
                     Spacer()
                 }
@@ -36,6 +36,8 @@ struct AppButton: View {
             .frame(height: style.height)
         }
     }
+
+    @Environment(\.colorScheme) private var colorScheme
 
     @ViewBuilder
     private var background: some View {
@@ -57,7 +59,7 @@ struct AppButton: View {
                     .fill(Color.accentColor)
                     .overlay(
                         Capsule()
-                            .stroke(Color.orange.opacity(0.8), lineWidth: 2)
+                            .stroke(Color.accentColor.opacity(0.8), lineWidth: 2)
                     )
             case .secondary:
                 Capsule()

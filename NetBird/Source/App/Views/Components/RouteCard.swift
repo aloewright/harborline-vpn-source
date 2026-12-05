@@ -58,7 +58,7 @@ struct RouteCard: View {
                 }
             ))
             .labelsHidden()
-            .toggleStyle(SwitchToggleStyle(tint: .orange))
+            .toggleStyle(SwitchToggleStyle(tint: .accentColor))
             .onChange(of: route.selected) { newValue in
                 newValue ? routeViewModel.selectRoute(route: route) : routeViewModel.deselectRoute(route: route)
             }

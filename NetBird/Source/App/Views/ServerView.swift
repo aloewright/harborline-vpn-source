@@ -11,10 +11,8 @@ struct ServerView: View {
     @EnvironmentObject var viewModel: ViewModel
     @StateObject private var serverViewModel = ServerViewModel(configurationFilePath: Preferences.configFile() ?? "", deviceName: Device.getName())
 
-    private let defaultManagementServerUrl = "https://api.netbird.io"
-
     @State private var showSetupKeyField = false
-    @State private var managementServerUrl = ""
+    @State private var managementServerUrl = GlobalConstants.suggestedServerURL(saved: ProfileManager.shared.managementURL(forID: ProfileManager.shared.getActiveProfileID()))
     @State private var setupKey = ""
     @State private var isButtonDisabled = false
     @State private var isAddDeviceToggleDisabled = false
@@ -68,25 +66,13 @@ struct ServerView: View {
 
     private var serverForm: some View {
         Form {
-            Section(
-                header: Text("Server"),
-                footer: HStack(spacing: 6) {
-                    Text("Current:")
-                        .foregroundColor(Color("TextSecondary"))
-                    Text(ProfileManager.shared.managementURL(forID: ProfileManager.shared.getActiveProfileID()) ?? defaultManagementServerUrl)
-                        .foregroundColor(Color("TextPrimary"))
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.7)
-                }
-                .font(.footnote)
-            ) {
-                ZStack(alignment: .leading) {
-                    TextField("https://example-api.domain.com:443", text: $managementServerUrl)
-                        .foregroundColor(Color("TextPrimary"))
-                        .disableAutocorrection(true)
-                        .autocapitalization(.none)
-                        .keyboardType(.URL)
-                }
+            Section(header: Text("Server URL")) {
+                TextField("https://vpn.example.com", text: $managementServerUrl)
+                    .accessibilityLabel("Server URL")
+                    .foregroundColor(Color("TextPrimary"))
+                    .disableAutocorrection(true)
+                    .autocapitalization(.none)
+                    .keyboardType(.URL)
                     .onChange(of: managementServerUrl) { _ in
                         serverViewModel.clearErrorsFor(field: .url)
                     }
@@ -153,24 +139,6 @@ struct ServerView: View {
                 }
             }
 
-            Section {
-                Button {
-                    dismissKeyboard()
-                    managementServerUrl = defaultManagementServerUrl
-                    performUseNetBird()
-                } label: {
-                    HStack {
-                        Spacer()
-                        Image("icon-netbird-button")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 22, height: 22)
-                        Text("Use NetBird server")
-                        Spacer()
-                    }
-                }
-                .disabled(isButtonDisabled)
-            }
         }
         .onChange(of: serverViewModel.viewErrors.ssoNotSupportedError) { error in
             if error != nil {
@@ -199,19 +167,15 @@ struct ServerView: View {
     }
 
     private func performChange() {
-        if managementServerUrl.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            && setupKey.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+        let rawUrl = managementServerUrl.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !rawUrl.isEmpty else {
+            serverViewModel.viewErrors.urlError = "Enter your server URL."
             return
         }
-
-        let rawUrl = managementServerUrl.trimmingCharacters(in: .whitespacesAndNewlines)
         var urlComponents = URLComponents(string: rawUrl)
         if let scheme = urlComponents?.scheme { urlComponents?.scheme = scheme.lowercased() }
         if let host = urlComponents?.host { urlComponents?.host = host.lowercased() }
-        var serverUrl = urlComponents?.string ?? rawUrl
-        if serverUrl.isEmpty {
-            serverUrl = defaultManagementServerUrl
-        }
+        let serverUrl = urlComponents?.string ?? rawUrl
         managementServerUrl = serverUrl
 
         let key = setupKey.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -228,21 +192,6 @@ struct ServerView: View {
         }
     }
 
-    private func performUseNetBird() {
-        let serverUrl = defaultManagementServerUrl
-        let key = setupKey.trimmingCharacters(in: .whitespacesAndNewlines)
-
-        serverViewModel.clearErrorsFor(field: .all)
-
-        Task {
-            await Task.yield()
-            if key.isEmpty {
-                await serverViewModel.changeManagementServerAddress(managementServerUrl: serverUrl)
-            } else {
-                await serverViewModel.loginWithSetupKey(managementServerUrl: serverUrl, setupKey: key)
-            }
-        }
-    }
 }
 
 #Preview {

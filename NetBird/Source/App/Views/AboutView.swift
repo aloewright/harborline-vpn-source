@@ -17,10 +17,7 @@ struct AboutView: View {
                 HStack {
                     Spacer()
                     VStack(spacing: 12) {
-                        Image("netbird-logo-menu")
-                            .resizable()
-                            .aspectRatio(contentMode: .fit)
-                            .frame(width: 120)
+                        HarborlineWordmark()
                         VStack(spacing: 4) {
                             Text("Version \(appVersion)")
                                 .font(.subheadline)
@@ -64,7 +61,7 @@ struct AboutView: View {
                 Link("Terms of use", destination: URL(string: "https://theharborline.co/terms")!)
                 Link("Support", destination: URL(string: "https://theharborline.co/support")!)
                 Link("Harborline VPN corresponding source", destination: URL(string: "https://github.com/aloewright/harborline-vpn-source")!)
-                Link("NetBird upstream source and attribution", destination: URL(string: "https://github.com/netbirdio/ios-client")!)
+                Link("Upstream source and attribution", destination: URL(string: "https://github.com/netbirdio/ios-client")!)
             }
 
             Section {

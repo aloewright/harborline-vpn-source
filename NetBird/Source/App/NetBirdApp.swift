@@ -241,10 +241,7 @@ struct NetBirdApp: App {
         ZStack {
             Color("BgPrimary")
                 .ignoresSafeArea()
-            Image("netbird-logo-menu")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 200)
+            HarborlineWordmark()
         }
     }
 
@@ -281,6 +278,20 @@ class ViewModelLoader: ObservableObject {
     init() {
         Task { @MainActor in
             self.viewModel = ViewModel()
+        }
+    }
+}
+
+struct HarborlineWordmark: View {
+    var body: some View {
+        HStack(spacing: 10) {
+            Image(decorative: "HarborlineMark")
+                .resizable()
+                .frame(width: 40, height: 40)
+                .clipShape(RoundedRectangle(cornerRadius: 10))
+            Text("Harborline VPN")
+                .font(.title2.weight(.semibold))
+                .foregroundStyle(Color("TextPrimary"))
         }
     }
 }

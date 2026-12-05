@@ -8,6 +8,19 @@ import UIKit
 @testable import NetBird
 
 final class GlobalConstantsTests: XCTestCase {
+    @MainActor
+    func testLogoButtonRoutesOnlyAvailableVPNActions() {
+        var actions: [String] = []
+        for state: VPNDisplayState in [.disconnected, .connected, .connecting, .disconnecting] {
+            for locked in [false, true] {
+                VPNToggleView(vpnState: state, isLocked: locked,
+                              onConnect: { actions.append("connect") },
+                              onDisconnect: { actions.append("disconnect") }).toggle()
+            }
+        }
+        XCTAssertEqual(actions, ["connect", "disconnect", "disconnect"])
+    }
+
     func testHarborlineFontIsRegistered() {
         XCTAssertNotNil(UIFont(name: "Nunito-Regular", size: 17))
         XCTAssertNotNil(UIFont(name: "Nunito-Bold", size: 17))

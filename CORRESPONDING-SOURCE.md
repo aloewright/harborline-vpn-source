@@ -1,8 +1,8 @@
-# Breakwater VPN 0.4.4 (150)
+# Breakwater VPN 0.4.4 (151)
 
 This snapshot contains the iOS source and the embedded Go core for Breakwater VPN
-build 150 under The Harborline Company. The private development repository's
-iOS revision is `06307419d0ad039486b3a31b88a8d0a7b0441259`, and the vendored
+build 151 under The Harborline Company. The private development repository's
+iOS revision is `6ffd697a0616232d8a362f7a7d5661d63bbd7fd8`, and the vendored
 core is `3727fb719b3d8f2731d91423809bf2be6af1f055`.
 
 The core checkout is included under `netbird-core/`; there are no external

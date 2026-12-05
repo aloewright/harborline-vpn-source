@@ -35,7 +35,8 @@ struct iOSConnectionView: View {
 
                     // Logo + toggle + status text + device info — all in one centered block
                     VStack(spacing: 24) {
-                        HarborlineWordmark()
+                        Text("Breakwater VPN")
+                            .font(.custom("Nunito-Bold", size: 22, relativeTo: .title2))
 
                         VPNToggleView(
                             vpnState: viewModel.vpnDisplayState,

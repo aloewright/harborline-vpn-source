@@ -1,19 +1,19 @@
-# Harborline VPN for iOS
+# Breakwater VPN for iOS
 
-Harborline VPN is The Harborline Company's iOS build of the open-source NetBird
+Breakwater VPN is The Harborline Company's iOS build of the open-source NetBird
 client. It uses the NetBird protocol and supports compatible self-hosted
 management servers. This fork removes Firebase and keeps diagnostic bundles
 local unless the user shares them.
 
 The iOS app uses bundle ID `dev.harborline.vpn` and app group
-`group.dev.harborline.vpn`. Harborline VPN installs separately from NetBird
+`group.dev.harborline.vpn`. Breakwater VPN installs separately from NetBird
 Private and uses its own VPN profile. Check out the Git submodule at the recorded
 revision, run `./build-go-lib.sh` from the checkout root and build the
 `NetBird` Xcode scheme. For App Store distribution, export a signed iOS
 App Store Connect IPA for the app, packet tunnel, and widget under the
 organization that owns the bundle IDs. Set `HARBORLINE_DEVELOPMENT_TEAM` to
 that Apple Developer team ID when archiving. The three targets share the
-same app group. Prepare the Harborline VPN record and
+same app group. Prepare the Breakwater VPN record and
 review metadata in App Store Connect, then run:
 
 ```sh

@@ -15,11 +15,11 @@ struct NetBirdVPNControl: ControlWidget {
                 isOn: state.isActive,
                 action: SetVPNStateIntent()
             ) { 
-                Label("Harborline VPN", systemImage: "lock.shield.fill")
+                Label("Breakwater VPN", systemImage: "lock.shield.fill")
             }
             .tint(Color.accentColor)
         }
-        .displayName("Harborline VPN")
-        .description("Connect or disconnect Harborline VPN from Control Center.")
+        .displayName("Breakwater VPN")
+        .description("Connect or disconnect Breakwater VPN from Control Center.")
     }
 }

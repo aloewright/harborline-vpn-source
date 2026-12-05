@@ -30,7 +30,7 @@ struct NetBirdWidget: Widget {
                     .padding()
             }
         }
-        .configurationDisplayName("Harborline VPN")
+        .configurationDisplayName("Breakwater VPN")
         .description("Quick connect or disconnect your VPN.")
         .supportedFamilies([.systemSmall, .systemMedium])
     }

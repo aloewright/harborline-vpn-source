@@ -1,7 +1,7 @@
 default_platform(:ios)
 
 platform :ios do
-  desc "Upload a signed Harborline VPN IPA and submit its build for App Review"
+  desc "Upload a signed Breakwater VPN IPA and submit its build for App Review"
   lane :submit do |options|
     identifier = "dev.harborline.vpn"
     raw_key = ENV.fetch("APP_STORE_CONNECT_P8")
@@ -12,8 +12,8 @@ platform :ios do
       is_key_content_base64: !raw_key.include?("BEGIN PRIVATE KEY")
     )
     app = Spaceship::ConnectAPI::App.find(identifier)
-    UI.user_error!("The Harborline VPN app record is unavailable to this App Store Connect key.") unless app
-    UI.user_error!("Expected the Harborline VPN app record, got #{app.name}.") unless app.name == "Harborline VPN"
+    UI.user_error!("The Breakwater VPN app record is unavailable to this App Store Connect key.") unless app
+    UI.user_error!("Expected the Breakwater VPN app record, got #{app.name}.") unless app.name == "Breakwater VPN"
 
     version = options.fetch(:version)
     build = options.fetch(:build)
@@ -27,12 +27,12 @@ platform :ios do
     info = FastlaneCore::IpaFileAnalyser.fetch_info_plist_file(ipa)
     expected = {
       "CFBundleIdentifier" => identifier,
-      "CFBundleDisplayName" => "Harborline VPN",
+      "CFBundleDisplayName" => "Breakwater VPN",
       "CFBundleShortVersionString" => version,
       "CFBundleVersion" => build,
     }
     unless info && expected.all? { |key, value| info[key] == value }
-      UI.user_error!("The IPA does not match Harborline VPN version #{version} build #{build}.")
+      UI.user_error!("The IPA does not match Breakwater VPN version #{version} build #{build}.")
     end
 
     settings = {

@@ -5,8 +5,8 @@ import WidgetKit
 /// Used by the widget buttons. For Siri/Shortcuts use ConnectVPNIntent or DisconnectVPNIntent.
 @available(iOS 16.0, *)
 struct ToggleVPNIntent: AppIntent {
-    static var title: LocalizedStringResource = "Toggle Harborline VPN"
-    static var description: IntentDescription = "Connect or disconnect the Harborline VPN."
+    static var title: LocalizedStringResource = "Toggle Breakwater VPN"
+    static var description: IntentDescription = "Connect or disconnect the Breakwater VPN."
     static var openAppWhenRun: Bool = false
 
     @Parameter(title: "Action")

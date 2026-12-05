@@ -60,14 +60,14 @@ struct AboutView: View {
                 }
                 Link("Terms of use", destination: URL(string: "https://theharborline.co/terms")!)
                 Link("Support", destination: URL(string: "https://theharborline.co/support")!)
-                Link("Harborline VPN corresponding source", destination: URL(string: "https://github.com/aloewright/harborline-vpn-source")!)
+                Link("Breakwater VPN corresponding source", destination: URL(string: "https://github.com/aloewright/harborline-vpn-source")!)
                 Link("Upstream source and attribution", destination: URL(string: "https://github.com/netbirdio/ios-client")!)
             }
 
             Section {
                 HStack {
                     Spacer()
-                    Text("Harborline VPN by The Harborline Company")
+                    Text("Breakwater VPN by The Harborline Company")
                         .font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                         .foregroundColor(Color("TextSecondary"))
                     Spacer()

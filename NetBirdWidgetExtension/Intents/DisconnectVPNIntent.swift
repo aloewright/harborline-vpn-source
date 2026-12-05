@@ -4,19 +4,19 @@ import WidgetKit
 
 @available(iOS 16.0, *)
 struct DisconnectVPNIntent: AppIntent {
-    static var title: LocalizedStringResource = "Disconnect Harborline VPN"
-    static var description: IntentDescription = "Disconnect from the Harborline VPN network."
+    static var title: LocalizedStringResource = "Disconnect Breakwater VPN"
+    static var description: IntentDescription = "Disconnect from the Breakwater VPN network."
     static var openAppWhenRun: Bool = false
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         guard let manager = try await VPNIntentHelpers.loadManager() else {
             WidgetCenter.shared.reloadAllTimelines()
-            return .result(dialog: "Harborline VPN is not configured.")
+            return .result(dialog: "Breakwater VPN is not configured.")
         }
 
         let status = manager.connection.status
         guard status == .connected || status == .connecting else {
-            return .result(dialog: "Harborline VPN is already disconnected.")
+            return .result(dialog: "Breakwater VPN is already disconnected.")
         }
 
         VPNIntentHelpers.defaults?.set(WidgetVPNStatus.disconnecting.rawValue, forKey: WidgetConstants.keyVPNStatus)
@@ -26,9 +26,9 @@ struct DisconnectVPNIntent: AppIntent {
 
         let final = await VPNIntentHelpers.waitForStableState(manager: manager)
         if final == .disconnected {
-            return .result(dialog: "Harborline VPN disconnected.")
+            return .result(dialog: "Breakwater VPN disconnected.")
         } else {
-            return .result(dialog: "Harborline VPN failed to disconnect.")
+            return .result(dialog: "Breakwater VPN failed to disconnect.")
         }
     }
 }

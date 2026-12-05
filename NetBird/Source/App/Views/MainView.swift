@@ -282,7 +282,7 @@ struct iOSMainView: View {
                     HStack(spacing: 8) {
                         Image(systemName: "lock.fill")
                             .foregroundColor(.white)
-                        Text("Harborline VPN configuration was updated by your IT policy.")
+                        Text("Breakwater VPN configuration was updated by your IT policy.")
                             .foregroundColor(.white)
                             .font(.custom("Nunito-Regular", size: 15, relativeTo: .subheadline))
                             .multilineTextAlignment(.leading)

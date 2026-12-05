@@ -30,7 +30,7 @@ struct VPNOnDemandView: View {
     var body: some View {
         Form {
             Section {
-                Text("Use VPN On Demand to automatically connect Harborline VPN on this iPhone.")
+                Text("Use VPN On Demand to automatically connect Breakwater VPN on this iPhone.")
                     .font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                     .foregroundColor(Color("TextSecondary"))
 
@@ -223,17 +223,17 @@ struct VPNOnDemandView: View {
 
         switch viewModel.onDemandWiFiPolicy {
         case .always:
-            parts.append("Harborline VPN will connect whenever this iPhone joins any Wi-Fi network")
+            parts.append("Breakwater VPN will connect whenever this iPhone joins any Wi-Fi network")
         case .onlyOn:
             if viewModel.onDemandWiFiNetworks.isEmpty {
-                parts.append("Harborline VPN will not connect on Wi-Fi until you add networks to the list")
+                parts.append("Breakwater VPN will not connect on Wi-Fi until you add networks to the list")
             } else {
-                parts.append("Harborline VPN will connect when this iPhone joins any of the Wi-Fi networks specified below")
+                parts.append("Breakwater VPN will connect when this iPhone joins any of the Wi-Fi networks specified below")
             }
         case .exceptOn:
-            parts.append("Harborline VPN will connect on Wi-Fi, except on the networks listed below")
+            parts.append("Breakwater VPN will connect on Wi-Fi, except on the networks listed below")
         case .never:
-            parts.append("Harborline VPN will disconnect when this iPhone uses Wi-Fi")
+            parts.append("Breakwater VPN will disconnect when this iPhone uses Wi-Fi")
         case .doNothing:
             break
         }
@@ -241,13 +241,13 @@ struct VPNOnDemandView: View {
         switch viewModel.onDemandCellularPolicy {
         case .always:
             if parts.isEmpty {
-                parts.append("Harborline VPN will connect whenever this iPhone uses cellular data")
+                parts.append("Breakwater VPN will connect whenever this iPhone uses cellular data")
             } else {
                 parts.append("It will also connect whenever this iPhone uses cellular data")
             }
         case .never:
             if parts.isEmpty {
-                parts.append("Harborline VPN will disconnect when this iPhone uses cellular data")
+                parts.append("Breakwater VPN will disconnect when this iPhone uses cellular data")
             } else {
                 parts.append("It will disconnect when using cellular data")
             }
@@ -256,7 +256,7 @@ struct VPNOnDemandView: View {
         }
 
         if parts.isEmpty {
-            return "Harborline VPN won't automatically connect or disconnect."
+            return "Breakwater VPN won't automatically connect or disconnect."
         }
         return parts.joined(separator: ". ") + "."
     }

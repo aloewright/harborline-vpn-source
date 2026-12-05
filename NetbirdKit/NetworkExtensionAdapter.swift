@@ -94,7 +94,7 @@ public class NetworkExtensionAdapter: ObservableObject {
     private let loginRetryState = LoginRetryState()
     #else
     var extensionID = "dev.harborline.vpn.tunnel"
-    var extensionName = "Harborline VPN"
+    var extensionName = "Breakwater VPN"
     #endif
 
     let decoder = PropertyListDecoder()

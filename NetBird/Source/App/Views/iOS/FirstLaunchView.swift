@@ -30,7 +30,7 @@ struct FirstLaunchView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 16))
 
                     VStack(spacing: 12) {
-                        Text("Harborline VPN").font(.custom("Nunito-Regular", size: 22, relativeTo: .title2).bold())
+                        Text("Breakwater VPN").font(.custom("Nunito-Regular", size: 22, relativeTo: .title2).bold())
                         Text("By The Harborline Company").font(.custom("Nunito-Regular", size: 15, relativeTo: .subheadline))
                         Text("To connect, the app sends device registration and network configuration information to your selected management server and opens its sign-in provider when needed. Your selected exit node carries internet traffic when enabled. Diagnostics stay on this device unless you choose to share them.")
                             .font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))

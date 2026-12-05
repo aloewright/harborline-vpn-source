@@ -290,7 +290,7 @@ struct HarborlineWordmark: View {
                 .resizable()
                 .frame(width: 40, height: 40)
                 .clipShape(RoundedRectangle(cornerRadius: 10))
-            Text("Harborline VPN")
+            Text("Breakwater VPN")
                 .font(.custom("Nunito-Regular", size: 22, relativeTo: .title2).weight(.semibold))
                 .foregroundStyle(Color("TextPrimary"))
         }

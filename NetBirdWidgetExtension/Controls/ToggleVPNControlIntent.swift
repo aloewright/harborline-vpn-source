@@ -4,7 +4,7 @@ import WidgetKit
 
 @available(iOS 18.0, *)
 struct VPNControlIntent: AppIntent {
-    static var title: LocalizedStringResource = "Toggle Harborline VPN"
+    static var title: LocalizedStringResource = "Toggle Breakwater VPN"
     static var openAppWhenRun: Bool = false
 
     func perform() async throws -> some IntentResult {

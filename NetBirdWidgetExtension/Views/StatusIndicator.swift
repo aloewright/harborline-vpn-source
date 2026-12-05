@@ -11,7 +11,7 @@ struct StatusIndicator: View {
                 .frame(width: 8, height: 8)
 
             Text(status.displayText)
-                .font(.system(size: fontSize, weight: .medium))
+                .font(.custom("Nunito-Medium", size: fontSize))
                 .foregroundColor(.primary)
                 .lineLimit(1)
         }

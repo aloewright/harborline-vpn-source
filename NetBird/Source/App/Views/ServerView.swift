@@ -32,7 +32,7 @@ struct ServerView: View {
                         .mdmLocked(viewModel.mdmRestrictions.features.disableUpdateSettings)
                     if viewModel.mdmRestrictions.features.disableUpdateSettings {
                         MDMManagedFooter()
-                            .font(.footnote)
+                            .font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                             .padding(.bottom, 12)
                     }
                 }
@@ -48,13 +48,13 @@ struct ServerView: View {
     private var managedServerNotice: some View {
         VStack(spacing: 16) {
             Image(systemName: "lock.fill")
-                .font(.largeTitle)
+                .font(.custom("Nunito-Regular", size: 34, relativeTo: .largeTitle))
                 .foregroundColor(Color("TextSecondary"))
             Text("The server for this device is set by your organization.")
                 .multilineTextAlignment(.center)
                 .foregroundColor(Color("TextPrimary"))
             Text(viewModel.mdmRestrictions.mdm.managementURL)
-                .font(.footnote)
+                .font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                 .foregroundColor(Color("TextSecondary"))
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
@@ -78,10 +78,10 @@ struct ServerView: View {
                     }
 
                 if let error = serverViewModel.viewErrors.urlError, !error.isEmpty {
-                    Text(error).foregroundColor(.red).font(.footnote)
+                    Text(error).foregroundColor(.red).font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                 }
                 if let error = serverViewModel.viewErrors.generalError, !error.isEmpty {
-                    Text(error).foregroundColor(.red).font(.footnote)
+                    Text(error).foregroundColor(.red).font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                 }
             }
 
@@ -96,15 +96,15 @@ struct ServerView: View {
                         }
 
                     if let error = serverViewModel.viewErrors.setupKeyError, !error.isEmpty {
-                        Text(error).foregroundColor(.red).font(.footnote)
+                        Text(error).foregroundColor(.red).font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                     }
 
                     if let error = serverViewModel.viewErrors.ssoNotSupportedError, !error.isEmpty {
-                        Text(error).foregroundColor(.red).font(.footnote)
+                        Text(error).foregroundColor(.red).font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                     }
 
                     Text("Using setup keys for user devices is not recommended. SSO with MFA provides stronger security, proper user-device association, and periodic re-authentication.")
-                        .font(.footnote)
+                        .font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                         .foregroundColor(.accentColor)
                         .padding(.vertical, 4)
                 }

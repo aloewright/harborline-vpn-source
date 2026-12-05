@@ -5,15 +5,15 @@ struct NetworkWarningBanner: View {
         HStack(alignment: .center, spacing: 10) {
             Image(systemName: "exclamationmark.triangle.fill")
                 .foregroundColor(.yellow)
-                .font(.system(size: 20))
+                .font(.custom("Nunito-Regular", size: 20))
 
             VStack(alignment: .leading, spacing: 4) {
                 Text("Network Issues")
-                    .font(.system(size: 15, weight: .semibold))
+                    .font(.custom("Nunito-SemiBold", size: 15))
                     .foregroundColor(Color("TextPrimary"))
 
                 Text("You're currently offline. The tunnel will reconnect once your network is stable.")
-                    .font(.system(size: 13, weight: .regular))
+                    .font(.custom("Nunito-Regular", size: 13))
                     .foregroundColor(Color("TextSecondary"))
                     .fixedSize(horizontal: false, vertical: true)
             }

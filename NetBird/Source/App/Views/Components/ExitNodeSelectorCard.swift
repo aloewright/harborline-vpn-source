@@ -104,10 +104,10 @@ struct ExitNodeSelectorCard: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 Text("Exit node")
-                    .font(.system(size: 16, weight: .semibold))
+                    .font(.custom("Nunito-SemiBold", size: 16))
                     .foregroundColor(titleColor)
                 Text(subtitle)
-                    .font(.system(size: 14))
+                    .font(.custom("Nunito-Regular", size: 14))
                     .foregroundColor(Color("TextSecondary"))
                     .lineLimit(1)
                     .truncationMode(.tail)
@@ -116,7 +116,7 @@ struct ExitNodeSelectorCard: View {
             Spacer(minLength: 8)
 
             Image(systemName: "chevron.down")
-                .font(.system(size: 12, weight: .semibold))
+                .font(.custom("Nunito-SemiBold", size: 12))
                 .foregroundColor(Color("TextSecondary"))
                 .rotationEffect(.degrees(isExpanded ? 180 : 0))
         }
@@ -167,7 +167,7 @@ struct ExitNodeSelectorCard: View {
         Button(action: action) {
             HStack {
                 Text(title)
-                    .font(.system(size: 15))
+                    .font(.custom("Nunito-Regular", size: 15))
                     .foregroundColor(Color("TextPrimary"))
                     .lineLimit(1)
                     .truncationMode(.tail)
@@ -176,7 +176,7 @@ struct ExitNodeSelectorCard: View {
 
                 if isSelected {
                     Image(systemName: "checkmark")
-                        .font(.system(size: 13, weight: .semibold))
+                        .font(.custom("Nunito-SemiBold", size: 13))
                         .foregroundColor(.accentColor)
                         // Purely decorative: the checkmark would otherwise fold into the
                         // button's derived label, so the row reads "<name>, checkmark"

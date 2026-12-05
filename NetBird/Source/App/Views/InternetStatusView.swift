@@ -15,7 +15,7 @@ struct InternetStatusView: View {
                 .frame(width: 10, height: 10)
 
             Text(isInternetConnected ? "Online" : "Offline")
-                .font(.system(size: 15, weight: .medium))
+                .font(.custom("Nunito-Medium", size: 15))
                 .foregroundColor(Color("TextSecondary"))
         }
     }

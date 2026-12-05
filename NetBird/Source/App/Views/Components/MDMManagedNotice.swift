@@ -31,7 +31,7 @@ struct MDMManagedFooter: View {
 struct MDMManagedBadge: View {
     var body: some View {
         Image(systemName: "lock.fill")
-            .font(.caption)
+            .font(.custom("Nunito-Regular", size: 12, relativeTo: .caption))
             .foregroundColor(Color("TextSecondary"))
             .accessibilityLabel("Managed by your organization")
     }

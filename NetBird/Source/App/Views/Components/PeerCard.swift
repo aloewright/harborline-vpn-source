@@ -14,16 +14,16 @@ struct PeerCard: View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 4) {
                 Text(peer.fqdn)
-                    .font(.body)
+                    .font(.custom("Nunito-Regular", size: 17, relativeTo: .body))
                     .foregroundColor(Color("TextPrimary"))
                     .lineLimit(1)
                 Text(peer.ip)
-                    .font(.subheadline)
+                    .font(.custom("Nunito-Regular", size: 15, relativeTo: .subheadline))
                     .foregroundColor(Color("TextSecondary"))
                     .lineLimit(1)
                 if let ipv6 = peer.ipv6, !ipv6.isEmpty {
                     Text(ipv6)
-                        .font(.subheadline)
+                        .font(.custom("Nunito-Regular", size: 15, relativeTo: .subheadline))
                         .foregroundColor(Color("TextSecondary"))
                         .lineLimit(1)
                 }

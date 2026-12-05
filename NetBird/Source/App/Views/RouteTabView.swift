@@ -46,10 +46,10 @@ struct RoutesDisabledByPolicyView: View {
     var body: some View {
         VStack(spacing: 12) {
             Image(systemName: "lock.fill")
-                .font(.largeTitle)
+                .font(.custom("Nunito-Regular", size: 34, relativeTo: .largeTitle))
                 .foregroundColor(Color("TextSecondary"))
             Text("Network routes are managed by your organization")
-                .font(.system(size: 18 * Layout.fontScale))
+                .font(.custom("Nunito-Regular", size: 18 * Layout.fontScale))
                 .foregroundColor(Color("TextPrimary"))
                 .multilineTextAlignment(.center)
         }

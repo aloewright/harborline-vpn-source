@@ -31,7 +31,7 @@ struct VPNOnDemandView: View {
         Form {
             Section {
                 Text("Use VPN On Demand to automatically connect Harborline VPN on this iPhone.")
-                    .font(.footnote)
+                    .font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                     .foregroundColor(Color("TextSecondary"))
 
                 Toggle("VPN On Demand", isOn: $viewModel.connectOnDemand)
@@ -43,7 +43,7 @@ struct VPNOnDemandView: View {
 
                 if onDemandLocked {
                     MDMManagedFooter()
-                        .font(.footnote)
+                        .font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                 }
             }
 
@@ -135,7 +135,7 @@ struct VPNOnDemandView: View {
                             .foregroundColor(Color("TextPrimary"))
                         Spacer()
                         Text("Connected")
-                            .font(.caption)
+                            .font(.custom("Nunito-Regular", size: 12, relativeTo: .caption))
                             .foregroundColor(Color("TextSecondary"))
                     }
                 }

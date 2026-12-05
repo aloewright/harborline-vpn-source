@@ -4,9 +4,15 @@
 //
 
 import XCTest
+import UIKit
 @testable import NetBird
 
 final class GlobalConstantsTests: XCTestCase {
+    func testHarborlineFontIsRegistered() {
+        XCTAssertNotNil(UIFont(name: "Nunito-Regular", size: 17))
+        XCTAssertNotNil(UIFont(name: "Nunito-Bold", size: 17))
+    }
+
     func testDemoServerSuggestionPreservesCustomAddresses() {
         XCTAssertEqual(GlobalConstants.suggestedServerURL(saved: nil), GlobalConstants.demoServerURL)
         XCTAssertEqual(GlobalConstants.suggestedServerURL(saved: "https://api.netbird.io:443"), GlobalConstants.demoServerURL)

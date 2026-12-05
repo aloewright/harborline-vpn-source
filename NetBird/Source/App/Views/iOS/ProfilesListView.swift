@@ -123,13 +123,13 @@ struct ProfilesListView: View {
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(active.name)
-                            .font(.body.bold())
+                            .font(.custom("Nunito-Regular", size: 17, relativeTo: .body).bold())
                             .foregroundColor(Color("TextPrimary"))
                         profileSubtitle(for: active)
                     }
                     Spacer()
                     Text("Active")
-                        .font(.caption2.bold())
+                        .font(.custom("Nunito-Regular", size: 11, relativeTo: .caption2).bold())
                         .foregroundColor(.white)
                         .padding(.horizontal, 8)
                         .padding(.vertical, 4)
@@ -145,7 +145,7 @@ struct ProfilesListView: View {
         if profilesManaged {
             Section {
                 MDMManagedFooter()
-                    .font(.footnote)
+                    .font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
             }
         }
     }
@@ -166,13 +166,13 @@ struct ProfilesListView: View {
     private var emptyProfilesPlaceholder: some View {
         VStack(spacing: 8) {
             Image(systemName: "person.2.slash")
-                .font(.title2)
+                .font(.custom("Nunito-Regular", size: 22, relativeTo: .title2))
                 .foregroundColor(Color("TextSecondary"))
             Text("No Additional Profiles")
-                .font(.subheadline.bold())
+                .font(.custom("Nunito-Regular", size: 15, relativeTo: .subheadline).bold())
                 .foregroundColor(Color("TextPrimary"))
             Text(profilesManaged ? "Profile management is disabled" : "Tap + to add a new profile")
-                .font(.footnote)
+                .font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                 .foregroundColor(Color("TextSecondary"))
         }
         .frame(maxWidth: .infinity)
@@ -188,7 +188,7 @@ struct ProfilesListView: View {
         } label: {
             VStack(alignment: .leading, spacing: 4) {
                 Text(profile.name)
-                    .font(.body)
+                    .font(.custom("Nunito-Regular", size: 17, relativeTo: .body))
                     .foregroundColor(Color("TextPrimary"))
                 profileSubtitle(for: profile)
             }
@@ -230,12 +230,12 @@ struct ProfilesListView: View {
         let details = profileDetails[profile.id]
         if let url = details?.serverURL {
             Text(url)
-                .font(.footnote)
+                .font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                 .foregroundColor(Color("TextSecondary"))
         }
         if let email = details?.account {
             Text(email)
-                .font(.footnote)
+                .font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                 .foregroundColor(Color("TextSecondary"))
                 .lineLimit(1)
                 .truncationMode(.middle)

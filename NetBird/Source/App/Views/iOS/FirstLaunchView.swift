@@ -30,10 +30,10 @@ struct FirstLaunchView: View {
                         .clipShape(RoundedRectangle(cornerRadius: 16))
 
                     VStack(spacing: 12) {
-                        Text("Harborline VPN").font(.title2.bold())
-                        Text("By The Harborline Company").font(.subheadline)
+                        Text("Harborline VPN").font(.custom("Nunito-Regular", size: 22, relativeTo: .title2).bold())
+                        Text("By The Harborline Company").font(.custom("Nunito-Regular", size: 15, relativeTo: .subheadline))
                         Text("To connect, the app sends device registration and network configuration information to your selected management server and opens its sign-in provider when needed. Your selected exit node carries internet traffic when enabled. Diagnostics stay on this device unless you choose to share them.")
-                            .font(.footnote)
+                            .font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                         Link("Privacy policy", destination: URL(string: "https://theharborline.co/privacy")!)
                         onboardingText
                     }
@@ -61,18 +61,18 @@ struct FirstLaunchView: View {
     private var onboardingText: some View {
         if serverPickerAvailable {
             VStack(alignment: .leading, spacing: 10) {
-                Text("Add your private server").font(.headline)
+                Text("Add your private server").font(.custom("Nunito-SemiBold", size: 17, relativeTo: .headline))
                 Text("1. Enter the HTTPS address from your administrator, or keep the Harborline test server to try it.")
                 Text("2. If you received a setup key, expand the setup-key field and enter it. Otherwise, follow your server’s sign-in prompt.")
                 Text("3. Tap Change, then connect. You can return to Change Server in Settings.")
             }
-            .font(.subheadline)
+            .font(.custom("Nunito-Regular", size: 15, relativeTo: .subheadline))
             .multilineTextAlignment(.leading)
             .padding()
             .background(Color("BgMenu"), in: RoundedRectangle(cornerRadius: 14))
         } else {
             Text("Your organization has configured the server this device connects to.")
-                .font(.system(size: 17))
+                .font(.custom("Nunito-Regular", size: 17))
                 .foregroundColor(Color("TextPrimary"))
         }
     }

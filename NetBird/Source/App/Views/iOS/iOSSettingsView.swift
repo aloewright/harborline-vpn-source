@@ -31,7 +31,7 @@ struct iOSSettingsView: View {
                         Spacer()
                         Text(viewModel.activeProfileName)
                             .foregroundColor(Color("TextSecondary"))
-                            .font(.system(size: 14))
+                            .font(.custom("Nunito-Regular", size: 14))
                     }
                 }
             }
@@ -119,7 +119,7 @@ struct iOSSettingsView: View {
                                 Spacer()
                                 Image(systemName: "arrow.up.right.square")
                                     .foregroundColor(Color("TextSecondary"))
-                                    .font(.system(size: 14))
+                                    .font(.custom("Nunito-Regular", size: 14))
                             }
                         }
                     }
@@ -129,7 +129,7 @@ struct iOSSettingsView: View {
                     HStack {
                         Spacer()
                         Text("Version: \(appVersion) (core \(goVersion))")
-                            .font(.system(size: 14))
+                            .font(.custom("Nunito-Regular", size: 14))
                             .foregroundColor(Color("TextSecondary"))
                         Spacer()
                     }

@@ -20,10 +20,10 @@ struct AboutView: View {
                         HarborlineWordmark()
                         VStack(spacing: 4) {
                             Text("Version \(appVersion)")
-                                .font(.subheadline)
+                                .font(.custom("Nunito-Regular", size: 15, relativeTo: .subheadline))
                                 .foregroundColor(Color("TextSecondary"))
                             Text("Core \(goVersion)")
-                                .font(.caption)
+                                .font(.custom("Nunito-Regular", size: 12, relativeTo: .caption))
                                 .foregroundColor(Color("TextSecondary"))
                         }
                     }
@@ -41,7 +41,7 @@ struct AboutView: View {
                             Spacer()
                             Image(systemName: "arrow.up.right.square")
                                 .foregroundColor(Color("TextSecondary"))
-                                .font(.system(size: 14))
+                                .font(.custom("Nunito-Regular", size: 14))
                         }
                     }
                 }
@@ -54,7 +54,7 @@ struct AboutView: View {
                             Spacer()
                             Image(systemName: "arrow.up.right.square")
                                 .foregroundColor(Color("TextSecondary"))
-                                .font(.system(size: 14))
+                                .font(.custom("Nunito-Regular", size: 14))
                         }
                     }
                 }
@@ -68,7 +68,7 @@ struct AboutView: View {
                 HStack {
                     Spacer()
                     Text("Harborline VPN by The Harborline Company")
-                        .font(.footnote)
+                        .font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                         .foregroundColor(Color("TextSecondary"))
                     Spacer()
                 }

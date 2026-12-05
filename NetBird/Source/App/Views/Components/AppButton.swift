@@ -86,7 +86,7 @@ struct AppButton: View {
         }
 
         var font: Font {
-            .body.weight(.medium)
+            .custom("Nunito-Medium", size: 17, relativeTo: .body)
         }
 
         var height: CGFloat {

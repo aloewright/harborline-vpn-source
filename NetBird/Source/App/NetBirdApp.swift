@@ -102,6 +102,7 @@ struct NetBirdApp: App {
         WindowGroup {
             if let viewModel = viewModelLoader.viewModel {
                 MainView()
+                    .font(.custom("Nunito-Regular", size: 17, relativeTo: .body))
                     .environmentObject(viewModel)
                     #if os(iOS)
                     .onOpenURL { url in
@@ -290,7 +291,7 @@ struct HarborlineWordmark: View {
                 .frame(width: 40, height: 40)
                 .clipShape(RoundedRectangle(cornerRadius: 10))
             Text("Harborline VPN")
-                .font(.title2.weight(.semibold))
+                .font(.custom("Nunito-Regular", size: 22, relativeTo: .title2).weight(.semibold))
                 .foregroundStyle(Color("TextPrimary"))
         }
     }

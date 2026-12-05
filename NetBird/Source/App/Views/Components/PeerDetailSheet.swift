@@ -82,7 +82,7 @@ struct PeerDetailSheet: View {
                 .foregroundColor(.gray)
                 .multilineTextAlignment(.trailing)
         }
-        .font(.subheadline)
+        .font(.custom("Nunito-Regular", size: 15, relativeTo: .subheadline))
     }
 
     private func updateRelativeDate() {

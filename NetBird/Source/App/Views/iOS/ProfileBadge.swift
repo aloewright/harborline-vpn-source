@@ -17,9 +17,9 @@ struct ProfileBadge: View {
         } label: {
             HStack(spacing: 6) {
                 Image(systemName: "person.fill")
-                    .font(.caption2)
+                    .font(.custom("Nunito-Regular", size: 11, relativeTo: .caption2))
                 Text(profileName)
-                    .font(.caption.bold())
+                    .font(.custom("Nunito-Regular", size: 12, relativeTo: .caption).bold())
             }
             .foregroundColor(.accentColor)
             .padding(.horizontal, 12)

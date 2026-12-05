@@ -92,7 +92,7 @@ struct TroubleshootView: View {
         case .done(let file):
             VStack(alignment: .leading, spacing: 6) {
                 Text("Debug bundle")
-                    .font(.footnote)
+                    .font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                     .foregroundColor(Color("TextSecondary"))
                 Text(file.lastPathComponent)
                     .font(.system(.body, design: .monospaced))
@@ -116,7 +116,7 @@ struct TroubleshootView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(message)
                     .foregroundColor(.red)
-                    .font(.footnote)
+                    .font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
             }
             Button("Try again") {
                 viewModel.debugBundleState = .idle

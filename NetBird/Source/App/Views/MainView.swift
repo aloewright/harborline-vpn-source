@@ -50,7 +50,9 @@ struct iOSMainView: View {
         navAppearance.configureWithOpaqueBackground()
         navAppearance.backgroundColor = UIColor(named: "BgNavigationBar")
         navAppearance.titleTextAttributes = [.foregroundColor: UIColor(named: "TextPrimary") ?? .white]
+        if let font = UIFont(name: "Nunito-Bold", size: 17) { navAppearance.titleTextAttributes[.font] = font }
         navAppearance.largeTitleTextAttributes = [.foregroundColor: UIColor(named: "TextPrimary") ?? .white]
+        if let font = UIFont(name: "Nunito-Bold", size: 34) { navAppearance.largeTitleTextAttributes[.font] = font }
         UINavigationBar.appearance().standardAppearance = navAppearance
         UINavigationBar.appearance().compactAppearance = navAppearance
         UINavigationBar.appearance().scrollEdgeAppearance = navAppearance
@@ -249,7 +251,7 @@ struct iOSMainView: View {
                             .frame(width: 20, height: 15)
                         Text("Domain name copied!")
                             .foregroundColor(.white)
-                            .font(.headline)
+                            .font(.custom("Nunito-SemiBold", size: 17, relativeTo: .headline))
                     }
                     .padding(5)
                     .background(Color.black.opacity(0.5))
@@ -266,7 +268,7 @@ struct iOSMainView: View {
                             .frame(width: 20, height: 15)
                         Text("IP address copied!")
                             .foregroundColor(.white)
-                            .font(.headline)
+                            .font(.custom("Nunito-SemiBold", size: 17, relativeTo: .headline))
                     }
                     .padding(5)
                     .background(Color.black.opacity(0.5))
@@ -282,7 +284,7 @@ struct iOSMainView: View {
                             .foregroundColor(.white)
                         Text("Harborline VPN configuration was updated by your IT policy.")
                             .foregroundColor(.white)
-                            .font(.subheadline)
+                            .font(.custom("Nunito-Regular", size: 15, relativeTo: .subheadline))
                             .multilineTextAlignment(.leading)
                     }
                     .padding(10)

@@ -46,7 +46,7 @@ struct iOSConnectionView: View {
                         .padding(.vertical, 12)
 
                         Text(viewModel.extensionStateText)
-                            .font(.custom("InterVariable", size: 18))
+                            .font(.custom("Nunito-Regular", size: 18))
                             .fontWeight(.bold)
                             .foregroundColor(Color("TextPrimary"))
 
@@ -77,7 +77,7 @@ struct iOSConnectionView: View {
                                         .lineLimit(1)
                                         .minimumScaleFactor(0.5)
                                     Image(systemName: "chevron.down")
-                                        .font(.system(size: 12, weight: .semibold))
+                                        .font(.custom("Nunito-SemiBold", size: 12))
                                         .foregroundColor(Color("TextSecondary"))
                                         .rotationEffect(.degrees(showAddressDetails ? 0 : 180))
                                 }
@@ -245,7 +245,7 @@ struct iOSConnectionView: View {
                 copy(value, into: copied)
             } label: {
                 Image(systemName: "doc.on.doc")
-                    .font(.system(size: 14))
+                    .font(.custom("Nunito-Regular", size: 14))
                     .foregroundColor(Color("TextSecondary"))
                     .contentShape(Rectangle().inset(by: -10))
             }

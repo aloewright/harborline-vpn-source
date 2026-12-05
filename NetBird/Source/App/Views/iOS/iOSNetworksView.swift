@@ -21,10 +21,10 @@ struct iOSNetworksView: View {
             VStack(spacing: 0) {
                 HStack {
                     Text(enabledCount + " of " + totalCount)
-                        .font(.system(size: 18, weight: .bold))
+                        .font(.custom("Nunito-Bold", size: 18))
                         .foregroundColor(Color("TextPrimary"))
                     Text("Resources connected")
-                        .font(.system(size: 18, weight: .regular))
+                        .font(.custom("Nunito-Regular", size: 18))
                         .foregroundColor(Color("TextPrimary"))
                     Spacer()
 

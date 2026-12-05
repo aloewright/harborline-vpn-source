@@ -22,9 +22,11 @@ struct NetBirdWidget: Widget {
         StaticConfiguration(kind: kind, provider: VPNStatusProvider()) { entry in
             if #available(iOS 17.0, *) {
                 WidgetEntryView(entry: entry)
+                    .font(.custom("Nunito-Regular", size: 17, relativeTo: .body))
                     .containerBackground(.fill.tertiary, for: .widget)
             } else {
                 WidgetEntryView(entry: entry)
+                    .font(.custom("Nunito-Regular", size: 17, relativeTo: .body))
                     .padding()
             }
         }

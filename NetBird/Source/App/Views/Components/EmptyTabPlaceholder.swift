@@ -20,7 +20,7 @@ struct EmptyTabPlaceholder: View {
                 .padding(.top, Screen.height * 0.05)
 
             Text(message)
-                .font(.system(size: 18 * Layout.fontScale, weight: .regular))
+                .font(.custom("Nunito-Regular", size: 18 * Layout.fontScale))
                 .foregroundColor(Color("TextPrimary"))
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, Screen.width * 0.075)

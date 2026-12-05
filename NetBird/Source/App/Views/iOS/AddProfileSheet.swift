@@ -72,10 +72,10 @@ struct AddProfileSheet: View {
                         }
                     }
                     if let error = addVM.urlError {
-                        Text(error).foregroundColor(.red).font(.footnote)
+                        Text(error).foregroundColor(.red).font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                     }
                     if let error = addVM.generalError {
-                        Text(error).foregroundColor(.red).font(.footnote)
+                        Text(error).foregroundColor(.red).font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                     }
                 } header: {
                     Text("Server")
@@ -96,13 +96,13 @@ struct AddProfileSheet: View {
                                 addVM.setupKeyError = nil
                             }
                         if let error = addVM.setupKeyError {
-                            Text(error).foregroundColor(.red).font(.footnote)
+                            Text(error).foregroundColor(.red).font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                         }
                         if let error = addVM.ssoNotSupportedError {
-                            Text(error).foregroundColor(.red).font(.footnote)
+                            Text(error).foregroundColor(.red).font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                         }
                         Text("Using setup keys for user devices is not recommended. SSO with MFA provides stronger security, proper user-device association, and periodic re-authentication.")
-                            .font(.footnote)
+                            .font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                             .foregroundColor(.accentColor)
                             .padding(.vertical, 4)
                     }

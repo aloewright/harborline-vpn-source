@@ -58,7 +58,7 @@ struct AdvancedView: View {
                 if viewModel.showInvalidPresharedKeyAlert && !pskManaged {
                     Text("Invalid key")
                         .foregroundColor(.red)
-                        .font(.footnote)
+                        .font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
                 }
 
                 // With a policy-supplied key there is nothing to save or

@@ -123,7 +123,7 @@ struct RouteTooltipView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
             Text(route.name)
-                .font(.headline)
+                .font(.custom("Nunito-SemiBold", size: 17, relativeTo: .headline))
             Divider()
             detailInfo()
         }
@@ -153,7 +153,7 @@ struct RouteTooltipView: View {
                 detailRow(label: "Network", value: route.network ?? "")
             }
         }
-        .font(.footnote)
+        .font(.custom("Nunito-Regular", size: 13, relativeTo: .footnote))
     }
     
     @ViewBuilder
